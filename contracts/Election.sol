@@ -42,5 +42,13 @@ contract Election {
 
         // Increment vote count
         candidates[_candidateId].voteCount++;
+
+        // trigger voted event
+        emit votedEvent(_candidateId);
     }
+
+    // voted event to emit
+    event votedEvent (
+        uint indexed _candidateId
+    );
 }
